@@ -38,6 +38,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  // the app's "is there a newer version?" check (./?v=...) goes straight to the internet and is never saved
+  if (url.searchParams.has('v')) return;
 
   // app files: from the phone first
   if (url.pathname.includes('/assets/')) {
